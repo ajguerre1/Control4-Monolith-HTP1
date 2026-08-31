@@ -105,3 +105,16 @@ RESOLVED (v1.0.10, on hardware): whether the unit keeps its network stack alive 
 powerIsOn false. It does NOT under /powerAction "off" (SHUTDOWN) -- the network interface
 goes down with the unit and nothing can wake it. /powerAction "sleep" keeps it reachable and
 is now the only power-down the driver offers; the Standby option was removed.
+
+SETTLED (v1.0.12): can the HTP-1 be auto-discovered by Control4? NO, and mDNS would not
+change it. Control4 discovers over SDDP: Director.exe carries a full CSDDPManager/SDDPServer
+implementation and the SDDP group 239.255.255.250, and contains no 224.0.0.251, no port 5353,
+no _dns-sd and not even the literal string "mDNS". Across 172 shipped driver.xml files in the
+local library, zero declare mDNS, Bonjour or Zeroconf. So an mDNS advertisement -- which the
+2.1.2 firmware release notes claim to add -- is invisible to Control4; the unit would have to
+emit SDDP announcements on 239.255.255.250:1902 instead.
+
+NOT SETTLED: whether 2.1.2 actually advertises mDNS. It could not be tested from this machine:
+the development PC is on a different subnet from the units and mDNS is link-local (TTL 1), and
+neither reachable unit runs 2.1.2. Test from a host on the units' own subnet before believing
+either answer. This matters to the Home Assistant integration, which CAN use mDNS discovery.

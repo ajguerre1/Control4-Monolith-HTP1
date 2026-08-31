@@ -40,6 +40,9 @@ Working on real hardware. The current version is on the [releases page](../../re
 
 The driver claims no room end-points on its own. Every binding is yours to make.
 
+The unit is not auto-discovered — Control4 discovers over SDDP, which the HTP-1 does not speak — so
+add the driver by hand and enter its address.
+
 **Connection Status** showing *Connected*, with the version and serial fields filled in, confirms it
 is working.
 

@@ -55,7 +55,7 @@
 
 <h1>Monoprice Monolith HTP-1</h1>
 <p class="lede">Control4 driver for the HTP-1 AV processor.</p>
-<p class="meta">Driver 111 &middot; Control4 OS 3.x &middot; HTP-1 firmware 1.13.x or 2.1.x</p>
+<p class="meta">Driver 112 &middot; Control4 OS 3.x &middot; HTP-1 firmware 1.13.x or 2.1.x</p>
 
 <h2>What it does</h2>
 <div class="cols">
@@ -260,6 +260,9 @@
       the unit does not move the button. The <code>LOUDNESS</code> variable stays correct.</li>
   <li><strong>Input names are not copied</strong> into Control4 connection names.</li>
   <li><strong>Macros cannot be created or edited</strong> from Control4.</li>
+  <li><strong>The unit is not auto-discovered.</strong> Control4 discovers devices with SDDP, and
+      the HTP-1 does not announce itself that way, so it will never appear under discovered
+      devices. Add the driver by hand and enter its address, as above.</li>
 </ul>
 
 <h2>Troubleshooting</h2>
@@ -281,6 +284,9 @@
 </table>
 
 <h2>Changelog</h2>
+
+<h3>1.0.12 &nbsp;<span class="meta">(driver 112)</span></h3>
+<ul><li>Documented that the unit is not auto-discovered and must be added by hand.</li></ul>
 
 <h3>1.0.11 &nbsp;<span class="meta">(driver 111)</span></h3>
 <ul><li>Corrected wording left over from the removed <em>Standby</em> option, and listed Fast Start

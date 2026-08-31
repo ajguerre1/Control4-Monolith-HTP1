@@ -3,8 +3,8 @@
 A Control4 DriverWorks driver exposing the Monoprice Monolith HTP-1 AV processor as a `receiver`-class
 device over IP.
 
-**Treat this as a public repository.** It is private today; that is not a privacy control. Read the
-privacy rules below before writing anything to it.
+**This repository is PUBLIC.** Everything committed here is world-readable the moment it is
+pushed, and git history is permanent. Read the privacy rules below before writing anything to it.
 
 ## Development lifecycle
 
