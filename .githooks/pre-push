@@ -1,0 +1,29 @@
+#!/bin/sh
+#
+# pre-push: the site-data check, before a push publishes anything. This repo is public, and the
+# units' addresses, names and input labels are the denylist in the gitignored local/site-terms.txt.
+# tests/test_no_site_data.lua reads that list from this checkout or, from a worktree, from the main
+# checkout, and refuses the push when a file git tracks holds a term. It runs in a process of its
+# own, so no other suite can change what it sees.
+#
+# With no list the check is off: the suite reports it as SKIP and the push goes ahead.
+#
+# Installed with the pre-commit hook, once per clone (worktrees share it):
+#     git config core.hooksPath .githooks
+
+ROOT=$(git rev-parse --show-toplevel) || exit 1
+cd "$ROOT" || exit 1
+
+if ! command -v luajit >/dev/null 2>&1; then
+    echo "pre-push: luajit isn't on PATH, so the site-data check can't run; push refused" >&2
+    exit 1
+fi
+
+echo "pre-push: site-data check (tests/test_no_site_data.lua)"
+if ! NO_COLOR=1 luajit tests/run.lua tests.test_no_site_data; then
+    echo "" >&2
+    echo "pre-push: push refused. A file above holds site data, or the check itself failed." >&2
+    echo "pre-push: take the site data out, then push again." >&2
+    exit 1
+fi
+echo "pre-push: ok"

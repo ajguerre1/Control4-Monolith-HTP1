@@ -1,4 +1,4 @@
-# SDD ledger — plan: docs/ai/planning/2026-08-04-feature-control4-htp1-driver.md
+# SDD ledger — plan: docs/planning/2026-08-04-feature-control4-htp1-driver.md
 
 Branch: feature-control4-htp1-driver
 Base: a69fdad9c663331ae55fa008def21330fc084779

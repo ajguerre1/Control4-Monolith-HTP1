@@ -1,1 +1,42 @@
-* @ajguerre1
+# v3.0 critical lane (agentic-sdlc AGENTIC_SDLC.md §3).
+# GitHub reads this file from the PR's base branch, so a PR can't remove its own owner.
+# A PR that touches a path listed here merges only after ajguerre1 approves it.
+
+# Every repo
+/.github/            @ajguerre1
+/.claude/            @ajguerre1
+/.githooks/          @ajguerre1
+/AGENTS.md           @ajguerre1
+/CLAUDE.md           @ajguerre1
+/.mcp.json           @ajguerre1
+/.gitleaks.toml      @ajguerre1
+/.gitleaksignore     @ajguerre1
+/.gitattributes      @ajguerre1
+/.gitignore          @ajguerre1
+# Dependency manifests
+package.json         @ajguerre1
+pyproject.toml       @ajguerre1
+requirements*.txt    @ajguerre1
+# What gate runs: the runner (its suites, its exit code, SKIP never counting as a pass), the
+# harness and the C4 mock whose print and ErrorLog capture fails a test on a swallowed fault
+/tests/run.lua       @ajguerre1
+/tests/harness.lua   @ajguerre1
+/tests/mock_c4.lua   @ajguerre1
+
+# This project: the code that sends to the HTP-1, shapes what is sent or tells the Control4
+# proxy something; the rest of the shipped code and the driver definition; what decides what ships
+/driver.lua              @ajguerre1
+/driver.xml              @ajguerre1
+/htp1/transport.lua      @ajguerre1
+/htp1/session.lua        @ajguerre1
+/htp1/protocol.lua       @ajguerre1
+/htp1/frame.lua          @ajguerre1
+/htp1/proxy.lua          @ajguerre1
+/htp1/mapping.lua        @ajguerre1
+/htp1/state.lua          @ajguerre1
+/htp1/log.lua            @ajguerre1
+/module/json.lua         @ajguerre1
+/tools/build-c4z.ps1     @ajguerre1
+# The repo's own guards, each run again in a process of its own by gate
+/tests/test_manifest.lua       @ajguerre1
+/tests/test_no_site_data.lua   @ajguerre1
