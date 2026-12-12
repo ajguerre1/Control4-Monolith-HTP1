@@ -3,10 +3,12 @@
 --   luajit tests/run.lua                          every suite
 --   luajit tests/run.lua tests.test_no_site_data  only the suites named
 --
--- Exits non-zero if any test fails, if a suite fails to load, or if nothing ran,
--- so it can gate packaging. A guard runs again in a process of its own (CI's
--- gate, .githooks/pre-push), where no other suite can patch os.exit or the
--- harness under it.
+-- Exits non-zero if any test fails, if a suite fails to load, or if a suite has
+-- no test that passed or failed: one whose only results are SKIPs proves
+-- nothing, so it can't make gate green. A SKIP beside passes is shown, on its
+-- line and in the summary, and never counted as a pass. A guard runs in a
+-- process of its own (CI's gate, before the full run, and .githooks/pre-push),
+-- where no other suite can patch os.exit or the harness under it.
 
 package.path = "./?.lua;./?/init.lua;" .. package.path
 
@@ -23,6 +25,7 @@ local SUITES = {
     "tests.test_driver",
     "tests.test_vectors",
     "tests.test_no_site_data",
+    "tests.test_no_site_addresses",
 }
 if arg and arg[1] then SUITES = { unpack(arg) } end
 
@@ -40,11 +43,13 @@ for _, suiteName in ipairs(SUITES) do
         out(RED .. "LOAD FAIL" .. RESET .. "  " .. suiteName)
     else
         out(DIM .. suiteName .. RESET)
+        local decided = 0
         for _, test in ipairs(suite) do
             local testOk, err = pcall(test.fn)
             _G.print = out
             if testOk then
                 passed = passed + 1
+                decided = decided + 1
                 out("  " .. GREEN .. "pass" .. RESET .. "  " .. test.name)
             elseif type(err) == "table" and err.skip then
                 -- H.skip: a check that could not run says so, here and in the
@@ -54,17 +59,24 @@ for _, suiteName in ipairs(SUITES) do
                 out("        " .. tostring(err.skip))
             else
                 failed = failed + 1
+                decided = decided + 1
                 table.insert(failures, { name = suiteName .. " / " .. test.name, err = err })
                 out("  " .. RED .. "FAIL" .. RESET .. "  " .. test.name)
                 out("        " .. tostring(err))
             end
         end
+        if decided == 0 then
+            failed = failed + 1
+            local why = #suite == 0 and "it has no tests" or "its only results are SKIPs"
+            table.insert(failures, { name = suiteName, err = "no test passed or failed: " .. why })
+            out("  " .. RED .. "FAIL" .. RESET .. "  no test passed or failed: " .. why)
+        end
     end
 end
 
-if passed + failed + #skips == 0 then
+if passed + failed == 0 then
     failed = 1
-    table.insert(failures, { name = "tests/run.lua", err = "no tests ran" })
+    table.insert(failures, { name = "tests/run.lua", err = "no test passed or failed" })
 end
 
 out("")

@@ -15,16 +15,27 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - run: sudo apt-get update && sudo apt-get install -y luajit
       - run: luajit -v
-      - run: NO_COLOR=1 luajit tests/run.lua
+      # The guards first, each in a process of its own, before any routine suite has run.
+      - name: Site data, private addresses and MACs in tracked files
+        run: NO_COLOR=1 luajit tests/run.lua tests.test_no_site_addresses
+        timeout-minutes: 2
+      - name: Site data, private addresses and MACs in the PR's commit messages
+        run: luajit tests/site_data.lua messages origin/main..HEAD
+        timeout-minutes: 2
+      - name: Site data, the denylist (off in CI)
+        run: NO_COLOR=1 luajit tests/run.lua tests.test_no_site_data
+        timeout-minutes: 2
+      - name: Manifest
+        run: NO_COLOR=1 luajit tests/run.lua tests.test_manifest
+        timeout-minutes: 2
+      - name: Every suite
+        run: NO_COLOR=1 luajit tests/run.lua
         timeout-minutes: 5
-      # The guards again, each in a process of its own, so no other suite can patch os.exit or
-      # the harness under them.
-      - run: NO_COLOR=1 luajit tests/run.lua tests.test_no_site_data
-        timeout-minutes: 2
-      - run: NO_COLOR=1 luajit tests/run.lua tests.test_manifest
-        timeout-minutes: 2
 
   secrets-scan:
     runs-on: ubuntu-latest

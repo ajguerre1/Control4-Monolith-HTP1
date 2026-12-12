@@ -27,16 +27,13 @@ requirements*.txt    @ajguerre1
 # proxy something; the rest of the shipped code and the driver definition; what decides what ships
 /driver.lua              @ajguerre1
 /driver.xml              @ajguerre1
-/htp1/transport.lua      @ajguerre1
-/htp1/session.lua        @ajguerre1
-/htp1/protocol.lua       @ajguerre1
-/htp1/frame.lua          @ajguerre1
-/htp1/proxy.lua          @ajguerre1
-/htp1/mapping.lua        @ajguerre1
-/htp1/state.lua          @ajguerre1
-/htp1/log.lua            @ajguerre1
-/module/json.lua         @ajguerre1
+# Directories, so a new shipped module is critical from its first commit
+/htp1/                   @ajguerre1
+/module/                 @ajguerre1
 /tools/build-c4z.ps1     @ajguerre1
-# The repo's own guards, each run again in a process of its own by gate
-/tests/test_manifest.lua       @ajguerre1
-/tests/test_no_site_data.lua   @ajguerre1
+# The repo's own guards, each run in a process of its own by gate and the pre-push hook, and the
+# site-data code the guards and the hook share
+/tests/test_manifest.lua          @ajguerre1
+/tests/test_no_site_data.lua      @ajguerre1
+/tests/test_no_site_addresses.lua @ajguerre1
+/tests/site_data.lua              @ajguerre1
