@@ -1,0 +1,53 @@
+#!/bin/sh
+#
+# pre-push: the site-data checks, before a push publishes anything. This repo is public. Site data
+# is the terms in the gitignored local/site-terms.txt (this checkout's and the main checkout's,
+# both read), and private or link-local IPv4 and MAC addresses, which need no list.
+#
+# 1. What the push sends: tests/site_data.lua reads the lines git passes on stdin. For each ref the
+#    push updates (a delete is skipped) it checks every commit sent, `git log -m -p --text` over
+#    remote..local (for a new branch, local --not --remotes): the message, the lines it adds and
+#    the paths it writes. It then checks every file and path in the pushed tip, whatever is
+#    checked out.
+# 2. What is checked out: tests.test_no_site_addresses and tests.test_no_site_data, each in a
+#    process of its own, over every file git tracks or is about to.
+#
+# A finding names commits and files, never what matched. With no list the term check is off: the
+# hook ends by saying so instead of "ok", and the address check still runs.
+#
+# Installed with the pre-commit hook, once per clone (worktrees share it):
+#     git config core.hooksPath .githooks
+
+ROOT=$(git rev-parse --show-toplevel) || exit 1
+cd "$ROOT" || exit 1
+
+if ! command -v luajit >/dev/null 2>&1; then
+    echo "pre-push: luajit isn't on PATH, so the site-data check can't run; push refused" >&2
+    exit 1
+fi
+
+refuse() {
+    echo "" >&2
+    echo "pre-push: push refused. $1" >&2
+    exit 1
+}
+
+echo "pre-push: what this push sends (tests/site_data.lua)"
+luajit tests/site_data.lua pre-push
+case $? in
+    0) terms=on ;;
+    3) terms=off ;;
+    *) refuse "A commit or a tip above holds site data, or the check itself failed. Take the site data out of what is named, then push again." ;;
+esac
+
+for suite in tests.test_no_site_addresses tests.test_no_site_data; do
+    echo "pre-push: what is checked out ($suite)"
+    NO_COLOR=1 luajit tests/run.lua "$suite" </dev/null \
+        || refuse "A file above holds site data, or the check itself failed. Take the site data out, then push again."
+done
+
+if [ "$terms" = on ]; then
+    echo "pre-push: ok"
+else
+    echo "pre-push: done, but the site-term check is OFF: no terms in local/site-terms.txt here or in the main checkout. Only addresses and MACs were checked."
+fi

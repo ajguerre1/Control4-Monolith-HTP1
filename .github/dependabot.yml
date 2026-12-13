@@ -1,0 +1,12 @@
+# v3.0 Dependabot (agentic-sdlc templates/dependabot.yml): the workflow actions, weekly. They're
+# critical-lane (/.github/), so each update waits for ajguerre1's approval. The repo has no
+# package manifest: the driver vendors module/json.lua, and the Python tools in tools/ pin nothing.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]

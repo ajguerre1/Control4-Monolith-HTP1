@@ -7,6 +7,12 @@ local H = { mock = mock }
 
 local function fail(msg, level) error(msg, (level or 2) + 1) end
 
+-- A check that cannot run here, such as the site-data check without its list.
+-- tests/run.lua reports it as SKIP, with the reason, and never as a pass.
+function H.skip(reason)
+    error({ skip = reason }, 0)
+end
+
 function H.isTrue(value, msg)
     if not value then fail(msg or ("expected truthy, got " .. tostring(value))) end
 end

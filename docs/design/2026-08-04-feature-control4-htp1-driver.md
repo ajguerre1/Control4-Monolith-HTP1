@@ -6,7 +6,7 @@ description: Control4 DriverWorks IP driver for the Monoprice Monolith HTP-1 AV 
 
 # System Design & Architecture
 
-> Approved by the owner on 2026-08-04. Written into `docs/ai/design/` rather than the
+> Approved by the owner on 2026-08-04. Written into `docs/ai/design/` (now `docs/design/`) rather than the
 > `docs/superpowers/specs/` default, to match this repository's AI DevKit lifecycle convention.
 
 ## Architecture Overview

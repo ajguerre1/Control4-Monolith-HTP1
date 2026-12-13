@@ -5404,7 +5404,7 @@ git commit -m "test: cross-validate the frame codec against a reference implemen
 ## M1 exit criteria
 
 M1 is done when all of the following are true and the evidence is pasted into
-`docs/ai/implementation/2026-08-04-feature-control4-htp1-driver.md`:
+`docs/implementation/2026-08-04-feature-control4-htp1-driver-ledger.md`:
 
 - [ ] `luajit tests/run.lua` — green, with the real output pasted.
 - [ ] `powershell -File tools/build-c4z.ps1` — builds `Monolith.HTP1.c4z`, with the printed archive

@@ -11,6 +11,10 @@ luac.out
 mso_*.json
 *.capture.json
 
+# Local-only site data. THIS REPO IS PUBLIC. The denylist tests/test_no_site_data.lua
+# reads (site-terms.txt), and anything else taken from the real site, lives here.
+/local/
+
 # Python bytecode. A .pyc embeds the ABSOLUTE PATH of its source at compile
 # time, so committing one publishes the build machine's username and
 # directory layout. tools/ is dev-only and never packaged, but this still must
