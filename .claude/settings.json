@@ -3,6 +3,7 @@
   "permissions": {
     "deny": [
       "Read(./local/**)",
+      "Read(//**/Control4-Monolith-HTP1/local/**)",
       "Read(**/mso_*.json)",
       "Read(**/*.capture.json)"
     ]
